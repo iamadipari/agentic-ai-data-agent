@@ -57,6 +57,30 @@ flowchart TD
     K --> S["User"]
 ```
 
+## 🚀 Project Demo
+
+### Example: Pokémon API Extraction and Transformation
+
+**User Request:**
+Extract Pokémon data from `https://pokeapi.co/api/v2/pokemon` and save it as CSV. Then filter the data to retain only Bulbasaur.
+
+**Workflow:**
+1. User submits a natural-language ETL request.
+2. Data Agent analyzes the request and routes it to the ETL Analyst.
+3. ETL Analyst invokes the extraction tool.
+4. Data is extracted from the Pokémon REST API and saved as CSV.
+5. Transformation tool uses Pandas to filter the dataset.
+6. The transformed CSV is saved in `data/transform/`.
+
+**Output:**
+
+| name | url |
+|---|---|
+| bulbasaur | https://pokeapi.co/api/v2/pokemon/1/ |
+
+**Key concepts demonstrated:** LangGraph orchestration, LLM-based routing, tool calling, REST API extraction, Pandas transformations, and CSV file handling.
+
+
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
