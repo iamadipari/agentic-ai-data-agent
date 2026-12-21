@@ -81,6 +81,20 @@ Extract Pokémon data from `https://pokeapi.co/api/v2/pokemon` and save it as CS
 **Key concepts demonstrated:** LangGraph orchestration, LLM-based routing, tool calling, REST API extraction, Pandas transformations, and CSV file handling.
 
 
+## 📸 Project Screenshots
+
+### 1. Successful Agent Execution
+![Project Execution](screenshots/project_execution.png)
+
+### 2. Project Structure
+![Project Structure](screenshots/project_structure.png)
+
+### 3. Transformed CSV Output
+![Extracted Output](screenshots/extract_output.png)
+![Transformed Output](screenshots/transformed_output.png)
+
+
+
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
