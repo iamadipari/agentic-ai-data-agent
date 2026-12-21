@@ -17,38 +17,44 @@ Currently demonstrated ETL workflow:
 
 ## 🏗️ Architecture
 
-```text
-                User Input
-                    |
-                    v
-              Main Application
-                 main.py
-                    |
-                    v
-              Data Agent
-                 Router
-                    |
-             +------+------+
-             |             |
-             v             v
-          ETL Agent     SQL Agent
-             |
-             v
-          LLM Node
-             |
-             v
-          Tool Node
-             |
-       +-----+------+
-       |            |
-       v            v
-  Extract Tool  Transform Tool
-       |            |
-       v            v
-    REST API     Pandas
-       |            |
-       v            v
-   Extract CSV  Transform CSV
+## 🏗️ Architecture
+
+The project uses a multi-agent architecture powered by LangGraph.
+The Data Agent routes user requests to specialist agents.
+
+### Workflow
+
+```mermaid
+flowchart TD
+    A["User Input"] --> B["main.py"]
+    B --> C["Data Agent"]
+    C --> D["LLM Router"]
+
+    D --> E["ETL Agent"]
+    D --> F["SQL Agent"]
+
+    E --> G["ETL Graph"]
+    G --> H["LLM Node"]
+    H --> I{"Tool call?"}
+
+    I -->|Yes| J["Tool Node"]
+    I -->|No| K["Final Response"]
+
+    J --> L["Extract Tool"]
+    J --> M["Transform Tool"]
+
+    L --> N["REST API"]
+    N --> O["Extract CSV"]
+
+    O --> M
+    M --> P["Pandas"]
+    P --> Q["Transformed CSV"]
+
+    L --> R["Tool Result"]
+    M --> R
+    R --> H
+
+    K --> S["User"]
 ```
 
 ## 🛠️ Technology Stack
