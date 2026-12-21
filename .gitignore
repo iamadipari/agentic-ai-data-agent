@@ -1,0 +1,26 @@
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IDE
+.vscode/
+
+# Logs
+*.log
+
+# Generated data
+data/extract/*
+data/transform/*
+
+# Keep folder structure
+!data/extract/.gitkeep
+!data/transform/.gitkeep
